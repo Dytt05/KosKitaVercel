@@ -1,0 +1,22 @@
+{
+  "name": "koskita",
+  "version": "1.1.0",
+  "description": "Aplikasi Pengaduan & Fasilitas Penghuni Kos - Capstone Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "seed": "node db/seed.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

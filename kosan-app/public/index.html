@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KosKita – Pengaduan & Fasilitas Penghuni Kos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eef5;--card:#fff;--ink:#15233b;--mut:#5d6b82;--line:#d5deea;--pri:#16325c;--pri-ink:#fff;--head:#16325c;--acc:#f2b705;--soft:#e3ebf7;--warn:#8a5600;--warn-bg:#fdeec7;--info:#1d4fa3;--info-bg:#dce8fb;--ok:#14663a;--ok-bg:#d6f1e1;--bad:#a8281f;--bad-bg:#fbdedb}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#16213a;--ink:#e8eef9;--mut:#9aa9c4;--line:#27365a;--pri:#8db1ff;--pri-ink:#0b1220;--head:#0a1120;--soft:#1d2c4d;--warn:#f2c36b;--warn-bg:#3d3015;--info:#9cc2f7;--info-bg:#1b2f4d;--ok:#8fdbab;--ok-bg:#173a27;--bad:#f3a1a1;--bad-bg:#4a2020}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{margin:14px 0 6px;font-size:28px;line-height:1.15;font-weight:800}
+h3{margin:0 0 12px;font-size:16px;font-weight:800}
+.wrap{max-width:880px;margin:0 auto;padding:14px}
+.logo{display:inline-block;background:#fff;color:#16325c;border:2px solid var(--acc);border-radius:7px;padding:1px 11px;font-weight:800;font-size:18px;letter-spacing:.2px}
+.bar{display:flex;align-items:center;gap:12px;background:var(--head);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.me{flex:1;line-height:1.25;min-width:0}.me b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me span{font-size:12px;color:#b9c7e2}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px;overflow-x:auto}
+.tab{flex:1;background:none;border:0;border-radius:9px;padding:9px 14px;font:600 14px inherit;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--head);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card.c-Pending,.card.b-Belum{border-left:6px solid #e0a100}.card.c-Proses{border-left:6px solid #3a78d8}
+.card.c-Selesai,.card.b-Lunas{border-left:6px solid #2a9d63}.card.b-Telat{border-left:6px solid #d1453b}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--pri)}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--pri);color:var(--pri-ink);border:0;border-radius:10px;padding:10px 18px;font:700 14px inherit;cursor:pointer;margin-top:14px}
+.btn.alt{background:var(--soft);color:var(--pri)}.btn.del{background:var(--bad-bg);color:var(--bad)}.btn.out{background:rgba(255,255,255,.14);color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px;margin-top:0}.btn:disabled{opacity:.6;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 150px}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.mut{font-size:13px;color:var(--mut)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.Pending,.Belum{background:var(--warn-bg);color:var(--warn)}.Proses{background:var(--info-bg);color:var(--info)}
+.Selesai,.Lunas,.Terisi{background:var(--ok-bg);color:var(--ok)}.Telat{background:var(--bad-bg);color:var(--bad)}.Kosong{background:var(--soft);color:var(--mut)}
+.thumb{max-width:220px;max-height:160px;border-radius:10px;margin-top:8px;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{font-size:12px;color:var(--mut);font-weight:600}.tbl th,.tbl td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}.empty{text-align:center;color:var(--mut);padding:28px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:14px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.stat[data-v=aduan],.stat[data-v=lapor]{border-left-color:#3a78d8}.stat[data-v=tagihan]{border-left-color:#e0a100}.stat[data-v=kamar]{border-left-color:#2a9d63}
+.stat b{display:block;font-size:28px;line-height:1.2;font-weight:800}.stat span{font-size:13px;color:var(--mut)}.stat:hover{background:var(--soft)}
+.plate{background:#fff;color:#16325c;border:4px solid #16325c;outline:2px solid #fff;outline-offset:-7px;border-radius:14px;padding:12px;text-align:center;box-shadow:0 0 0 2px var(--acc)}
+.plate small{display:block;font-size:13px;font-weight:600}.plate b{display:block;font-size:46px;line-height:1.05;font-weight:800}.plate span{font-size:12px;color:#4c5b75}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:10px;font-weight:700;z-index:9;max-width:90vw}
+.auth{max-width:420px;margin:4vh auto 0}
+.hero{background:var(--head);color:#fff;border-radius:18px;padding:22px;margin-bottom:14px}.hero p{margin:0;color:#c3d0e8}
+.link{background:none;border:0;color:var(--pri);font:700 14px inherit;cursor:pointer;padding:0;margin-top:16px}
+@media (max-width:640px){
+ body{padding-bottom:84px}
+ .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;border-width:1px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 -6px 18px rgba(0,0,0,.12)}
+ .tab{padding:10px 6px;font-size:13px}.toast{bottom:96px}
+}
+@media (prefers-reduced-motion:no-preference){.stat,.btn,.tab{transition:background .15s,transform .1s}.btn:active{transform:scale(.97)}}
+</style></head>
+<body><div class="wrap" id="app"><p class="mut">Memuat…</p></div>
+<script>
+var TK="koskita_token",app=document.getElementById("app"),s={user:null,tab:null,mode:"login",filter:"",d:{}};
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rp(n){return "Rp"+Number(n).toLocaleString("id-ID")}
+function tgl(d){return d?new Date(d+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"-"}
+function bln(m){return new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}
+function toast(m){var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+function tok(v){try{if(v===undefined)return sessionStorage.getItem(TK);v?sessionStorage.setItem(TK,v):sessionStorage.removeItem(TK)}catch(e){}}
+async function api(path,o){
+  o=o||{};var h={},body=o.body;
+  if(tok())h.Authorization="Bearer "+tok();
+  if(body&&!(body instanceof FormData)){h["Content-Type"]="application/json";body=JSON.stringify(body)}
+  var r=await fetch("/api"+path,{method:o.method||"GET",headers:h,body:body}),d=await r.json().catch(function(){return{}});
+  if(r.status==401&&s.user){logout()}
+  if(!r.ok)throw new Error(d.error||"Terjadi kesalahan");
+  return d}
+function logout(){tok(null);s.user=null;s.tab=null;s.mode="login";go()}
+function tabs(){return s.user.role=="Admin"?[["ringkasan","Ringkasan"],["kamar","Kamar & Penghuni"],["aduan","Pengaduan"],["tagihan","Tagihan"]]:[["ringkasan","Ringkasan"],["lapor","Laporan saya"],["tagihan","Tagihan saya"]]}
+async function go(){
+  try{
+    if(!s.user){s.d={rooms:await api("/rooms/available")};return app.innerHTML=auth()}
+    if(!s.tab)s.tab=tabs()[0][0];
+    var adm=s.user.role=="Admin";
+    if(s.tab=="ringkasan")s.d={x:await api("/dashboard")};
+    else if(s.tab=="lapor")s.d={c:await api("/complaints")};
+    else if(s.tab=="aduan")s.d={c:await api("/complaints"+(s.filter?"?status="+s.filter:""))};
+    else if(s.tab=="kamar")s.d={rooms:await api("/rooms"),res:await api("/residents")};
+    else s.d={b:await api("/bills"),res:adm?await api("/residents"):[]};
+    app.innerHTML=shell();loadPhotos()
+  }catch(e){toast(e.message)}}
+function auth(){
+  var reg=s.mode=="reg";
+  return '<div class="auth"><div class="hero"><span class="logo">KosKita</span><h1>Ada yang rusak? Laporkan di sini.</h1><p>Pantau perbaikan dan cek tagihan kos tanpa chat panjang.</p></div><div class="card"><h3>'+(reg?"Daftar sebagai penghuni":"Masuk")+'</h3><form data-f="'+(reg?"reg":"login")+'">'+
+  (reg?'<label>Nama lengkap</label><input name="name" required><label>Nomor HP</label><input name="phone" required>':"")+
+  '<label>Email</label><input name="email" type="email" required><label>Kata sandi</label><input name="password" type="password" minlength="8" required>'+
+  (reg?'<label>Kamar</label><select name="room_id" required><option value="">Pilih kamar kosong</option>'+s.d.rooms.map(function(r){return '<option value="'+r.id+'">Kamar '+esc(r.room_number)+" ("+rp(r.monthly_price)+")</option>"}).join("")+"</select>":"")+
+  '<button class="btn" type="submit">'+(reg?"Buat akun":"Masuk")+'</button></form><button class="link" data-a="mode">'+(reg?"Sudah punya akun? Masuk":"Belum punya akun? Daftar")+'</button></div></div>'}
+function shell(){
+  var u=s.user,f={ringkasan:vRingkasan,lapor:vLapor,tagihan:u.role=="Admin"?aTagihan:vTagihan,kamar:aKamar,aduan:aAduan}[s.tab];
+  return '<div class="bar"><span class="logo">KosKita</span><div class="me"><b>'+esc(u.name)+'</b><span>'+u.role+'</span></div><button class="btn out sm" data-a="out">Keluar</button></div><div class="tabs">'+
+  tabs().map(function(t){return '<button class="tab'+(s.tab==t[0]?" on":"")+'" data-a="tab" data-v="'+t[0]+'">'+t[1]+"</button>"}).join("")+"</div>"+f()+(s.tab=="ringkasan"?pwCard():"")}
+function tile(n,label,tab){return '<button class="stat" data-a="tab" data-v="'+tab+'"><b>'+n+'</b><span>'+label+'</span></button>'}
+function vRingkasan(){
+  var x=s.d.x,c=x.complaints;
+  if(x.role=="Admin")return '<h3>Ringkasan kos</h3><div class="grid">'+
+    tile(x.rooms.occupied+" dari "+x.rooms.total,"Kamar terisi","kamar")+tile(x.rooms.vacant,"Kamar kosong","kamar")+(x.waiting?tile(x.waiting,"Pendaftar menunggu persetujuan","kamar"):"")+
+    tile(c.Pending,"Pengaduan menunggu (Pending)","aduan")+tile(c.Proses,"Pengaduan sedang diproses","aduan")+
+    tile(x.bills.unpaid,"Tagihan belum lunas ("+rp(x.bills.outstanding)+")","tagihan")+tile(x.bills.overdue,"Tagihan terlambat","tagihan")+"</div>";
+  var b=x.latest_bill,t=b?st(b):null;
+  return '<h3>Ringkasan untukmu</h3><div class="grid">'+
+    '<div class="plate"><small>Kamar</small><b>'+(x.room?esc(x.room.room_number):"-")+'</b><span>'+(x.room?rp(x.room.monthly_price)+" / bulan":"Belum ada kamar")+"</span></div>"+
+    tile(c.Pending+c.Proses,"Laporan yang sedang ditangani","lapor")+tile(c.Selesai,"Laporan selesai","lapor")+
+    tile(b?'<span class="badge '+t[0]+'" style="font-size:14px;color:inherit">'+t[1]+"</span>":"-","Tagihan terbaru"+(b?" ("+bln(b.bill_month)+", "+rp(b.total)+")":""),"tagihan")+"</div>"+
+    (x.unpaid?'<div class="card">Kamu punya <b>'+x.unpaid+"</b> tagihan yang belum lunas.</div>":"")}
+function loadPhotos(){document.querySelectorAll("img[data-photo]").forEach(function(im){fetch("/api/complaints/"+im.dataset.photo+"/photo",{headers:{Authorization:"Bearer "+tok()}}).then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)im.src=URL.createObjectURL(b)})})}
+function pwCard(){return '<div class="card"><h3>Ganti kata sandi</h3><form data-f="pw"><div class="row"><div><label>Kata sandi lama</label><input name="old_password" type="password" required></div><div><label>Kata sandi baru (min. 8 karakter)</label><input name="new_password" type="password" minlength="8" required></div></div><button class="btn" type="submit">Simpan kata sandi</button></form></div>'}
+function pend(w){return '<div class="card c-Pending"><h3>Menunggu persetujuan ('+w.length+')</h3>'+w.map(function(u){return '<div class="item" style="margin-bottom:8px"><div><b>'+esc(u.name)+'</b><div class="mut">'+esc(u.email)+" · "+esc(u.phone)+" · Kamar "+esc(u.room_number||"-")+'</div></div><div><button class="btn sm" data-a="appr" data-v="'+u.id+'">Setujui</button> <button class="btn del sm" data-a="delres" data-v="'+u.id+'">Tolak</button></div></div>'}).join("")+"</div>"}
+function cCard(c,adm){
+  return '<div class="card c-'+c.status+'"><div class="item"><div><b>'+esc(c.title)+'</b><div class="mut">'+(adm?esc(c.user_name)+" · Kamar "+esc(c.room_number||"-")+" · ":"")+"Dilaporkan "+tgl(c.created_at)+(c.resolved_at?" · Selesai "+tgl(c.resolved_at):"")+'</div></div><span class="badge '+c.status+'">'+c.status+"</span></div><p>"+esc(c.description)+"</p>"+
+  (c.photo_path?'<img class="thumb" alt="Foto bukti" data-photo="'+c.id+'">':"")+
+  (adm?'<div class="row"><div><label>Status</label><select id="st'+c.id+'">'+["Pending","Proses","Selesai"].map(function(x){return "<option"+(x==c.status?" selected":"")+">"+x+"</option>"}).join("")+'</select></div><div style="flex:2 1 220px"><label>Catatan untuk penghuni</label><input id="nt'+c.id+'" value="'+esc(c.admin_note)+'"></div></div><button class="btn sm" style="margin-top:10px" data-a="upd" data-v="'+c.id+'">Simpan perubahan</button>':(c.admin_note?'<div class="mut">Catatan pemilik: '+esc(c.admin_note)+"</div>":""))+"</div>"}
+function vLapor(){
+  return '<div class="card"><h3>Kirim laporan kerusakan</h3><form data-f="lapor"><label>Judul masalah</label><input name="title" placeholder="Contoh: WiFi mati" required><label>Deskripsi</label><textarea name="description" required></textarea><label>Foto bukti (opsional, maks. 3 MB)</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn" type="submit">Kirim laporan</button></form></div><h3 style="margin:18px 0 10px">Status laporan</h3>'+
+  (s.d.c.length?s.d.c.map(function(c){return cCard(c,false)}).join(""):'<div class="empty">Belum ada laporan. Isi formulir di atas jika ada fasilitas yang rusak.</div>')}
+function aAduan(){
+  return '<div class="card"><label style="margin:0 0 4px">Tampilkan</label><select data-a="flt"><option value="">Semua status</option>'+["Pending","Proses","Selesai"].map(function(x){return "<option"+(s.filter==x?" selected":"")+">"+x+"</option>"}).join("")+"</select></div>"+
+  (s.d.c.length?s.d.c.map(function(c){return cCard(c,true)}).join(""):'<div class="empty">Tidak ada pengaduan pada status ini.</div>')}
+function st(b){return b.status=="Lunas"?["Lunas","Lunas"]:b.overdue?["Telat","Terlambat"]:["Belum","Belum bayar"]}
+function vTagihan(){
+  return s.d.b.length?s.d.b.map(function(b){var t=st(b);return '<div class="card item b-'+t[0]+'"><div><b>'+bln(b.bill_month)+'</b><div class="mut">Jatuh tempo '+tgl(b.due_date)+(b.paid_date?" · Dibayar "+tgl(b.paid_date):"")+'</div></div><div style="text-align:right"><b>'+rp(b.total)+'</b><br><span class="badge '+t[0]+'">'+t[1]+"</span></div></div>"}).join(""):'<div class="empty">Belum ada tagihan untukmu.</div>'}
+function aTagihan(){
+  var ym=new Date().toISOString().slice(0,7);
+  return '<div class="card"><h3>Buat tagihan</h3><form data-f="bill"><div class="row"><div><label>Penghuni</label><select name="user_id" required><option value="">Pilih</option>'+s.d.res.filter(function(u){return u.status=="Aktif"}).map(function(u){return '<option value="'+u.id+'">'+esc(u.name)+" (Kamar "+esc(u.room_number||"-")+")</option>"}).join("")+'</select></div><div><label>Bulan</label><input name="bill_month" type="month" value="'+ym+'" required></div><div><label>Total (Rp)</label><input name="total" type="number" min="0" placeholder="Otomatis harga kamar"></div></div><button class="btn" type="submit">Buat tagihan</button></form></div><div class="card scroll"><h3>Riwayat tagihan</h3>'+
+  (s.d.b.length?'<table class="tbl"><tr><th>Penghuni</th><th>Bulan</th><th>Total</th><th>Status</th><th></th></tr>'+s.d.b.map(function(b){var t=st(b);return "<tr><td>"+esc(b.user_name)+"</td><td>"+bln(b.bill_month)+"</td><td>"+rp(b.total)+'</td><td><span class="badge '+t[0]+'">'+t[1]+'</span></td><td><button class="btn alt sm" data-a="pay" data-v="'+b.id+'" data-p="'+(b.status=="Lunas"?0:1)+'">'+(b.status=="Lunas"?"Batalkan lunas":"Tandai lunas")+"</button></td></tr>"}).join("")+"</table>":'<div class="empty">Belum ada tagihan.</div>')+"</div>"}
+function aKamar(){
+  var free=s.d.rooms.filter(function(r){return r.status=="Kosong"}),act=s.d.res.filter(function(u){return u.status=="Aktif"}),wait=s.d.res.filter(function(u){return u.status=="Menunggu"});
+  return (wait.length?pend(wait):"")+'<div class="card scroll"><h3>Daftar kamar</h3><table class="tbl"><tr><th>Kamar</th><th>Harga/bulan</th><th>Status</th><th>Penghuni</th><th></th></tr>'+
+  s.d.rooms.map(function(r){return "<tr><td>"+esc(r.room_number)+"</td><td>"+rp(r.monthly_price)+'</td><td><span class="badge '+r.status+'">'+r.status+"</span></td><td>"+esc(r.resident_name||"-")+'</td><td style="white-space:nowrap"><button class="btn alt sm" data-a="editroom" data-v="'+r.id+'" data-p="'+r.monthly_price+'">Ubah harga</button> '+(r.resident_name?"":'<button class="btn del sm" data-a="delroom" data-v="'+r.id+'">Hapus</button>')+"</td></tr>"}).join("")+
+  '</table><form data-f="room" class="row" style="margin-top:12px;align-items:end"><div><label>Nomor kamar baru</label><input name="room_number" required></div><div><label>Harga bulanan (Rp)</label><input name="monthly_price" type="number" min="0" required></div><div><button class="btn" style="margin:0" type="submit">Tambah kamar</button></div></form></div>'+
+  '<div class="card"><h3>Tambah penghuni</h3>'+(free.length?'<form data-f="addres"><div class="row"><div><label>Nama</label><input name="name" required></div><div><label>Nomor HP</label><input name="phone" required></div></div><div class="row"><div><label>Email</label><input name="email" type="email" required></div><div><label>Kata sandi awal</label><input name="password" minlength="8" required></div><div><label>Kamar</label><select name="room_id" required>'+free.map(function(r){return '<option value="'+r.id+'">Kamar '+esc(r.room_number)+"</option>"}).join("")+'</select></div></div><button class="btn" type="submit">Simpan penghuni</button></form>':'<div class="mut">Semua kamar terisi. Tambah kamar baru dulu.</div>')+'</div><div class="card scroll"><h3>Data penghuni</h3>'+
+  (act.length?'<table class="tbl"><tr><th>Nama</th><th>Kontak</th><th>Kamar</th><th></th></tr>'+act.map(function(u){return "<tr><td>"+esc(u.name)+"</td><td>"+esc(u.email)+'<br><span class="mut">'+esc(u.phone)+"</span></td><td>"+esc(u.room_number||"-")+'</td><td style="white-space:nowrap">'+(free.length?'<select id="mv'+u.id+'" style="width:auto;padding:5px">'+free.map(function(r){return '<option value="'+r.id+'">Kamar '+esc(r.room_number)+"</option>"}).join("")+'</select> <button class="btn alt sm" data-a="move" data-v="'+u.id+'">Pindah</button> ':"")+'<button class="btn del sm" data-a="delres" data-v="'+u.id+'">Nonaktifkan</button></td></tr>'}).join("")+"</table>":'<div class="empty">Belum ada penghuni aktif.</div>')+"</div>"}
+function shrink(file){return new Promise(function(ok){
+  if(!file||!file.size)return ok(null);var fr=new FileReader();
+  fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b)},"image/jpeg",.8)};im.onerror=function(){ok(file)};im.src=fr.result};
+  fr.onerror=function(){ok(file)};fr.readAsDataURL(file)})}
+document.addEventListener("click",async function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.tagName=="SELECT")return;var a=b.dataset.a,v=b.dataset.v;
+  try{
+    if(a=="mode")s.mode=s.mode=="reg"?"login":"reg";
+    else if(a=="out")return logout();
+    else if(a=="tab")s.tab=v;
+    else if(a=="upd"){await api("/complaints/"+v,{method:"PATCH",body:{status:document.getElementById("st"+v).value,admin_note:document.getElementById("nt"+v).value}});toast("Pengaduan diperbarui")}
+    else if(a=="pay"){await api("/bills/"+v,{method:"PATCH",body:{paid:b.dataset.p=="1"}});toast("Status tagihan diperbarui")}
+    else if(a=="delroom"){await api("/rooms/"+v,{method:"DELETE"});toast("Kamar dihapus")}
+    else if(a=="delres"){if(!confirm("Nonaktifkan penghuni ini? Kamar dibebaskan, riwayat laporan dan tagihan tetap tersimpan."))return;await api("/residents/"+v,{method:"DELETE"});toast("Penghuni dinonaktifkan")}
+    else if(a=="appr"){await api("/residents/"+v+"/approve",{method:"POST"});toast("Pendaftaran disetujui")}
+    else if(a=="move"){await api("/residents/"+v,{method:"PATCH",body:{room_id:Number(document.getElementById("mv"+v).value)}});toast("Penghuni dipindahkan")}
+    else if(a=="editroom"){var np=prompt("Harga bulanan baru (Rp):",b.dataset.p);if(np===null)return;await api("/rooms/"+v,{method:"PATCH",body:{monthly_price:Number(np)}});toast("Harga diperbarui")}
+    go()}catch(err){toast(err.message)}});
+document.addEventListener("change",function(e){if(e.target.dataset.a=="flt"){s.filter=e.target.value;go()}});
+document.addEventListener("submit",async function(e){
+  e.preventDefault();var f=e.target,k=f.dataset.f,d=Object.fromEntries(new FormData(f)),btn=f.querySelector("button[type=submit]");
+  btn.disabled=true;
+  try{
+    if(k=="login"){var r=await api("/auth/login",{method:"POST",body:d});tok(r.token);s.user=r.user;s.tab=null}
+    else if(k=="reg"){await api("/auth/register",{method:"POST",body:d});s.mode="login";toast("Pendaftaran terkirim. Tunggu persetujuan pemilik kos.")}
+    else if(k=="pw"){await api("/auth/password",{method:"POST",body:d});f.reset();toast("Kata sandi diperbarui")}
+    else if(k=="lapor"){var fd=new FormData();fd.append("title",d.title);fd.append("description",d.description);var p=await shrink(f.photo.files[0]);if(p)fd.append("photo",p,"foto.jpg");await api("/complaints",{method:"POST",body:fd});toast("Laporan terkirim")}
+    else if(k=="bill"){await api("/bills",{method:"POST",body:d});toast("Tagihan dibuat")}
+    else if(k=="room"){await api("/rooms",{method:"POST",body:{room_number:d.room_number,monthly_price:Number(d.monthly_price)}});toast("Kamar ditambahkan")}
+    else if(k=="addres"){await api("/residents",{method:"POST",body:d});toast("Penghuni ditambahkan")}
+    go()}catch(err){toast(err.message);btn.disabled=false}});
+(async function(){if(tok()){try{s.user=(await api("/auth/me")).user}catch(e){tok(null)}}go()})();
+</script></body></html>

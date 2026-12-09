@@ -1,0 +1,18 @@
+# Render.com: New > Blueprint > pilih repositori GitHub ini
+services:
+  - type: web
+    name: koskita
+    runtime: docker
+    plan: starter            # disk persisten butuh plan berbayar; plan free menghapus data tiap restart
+    healthCheckPath: /healthz
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@kos.id
+      - key: ADMIN_PASSWORD
+        sync: false           # diisi manual di dashboard Render
+    disk:
+      name: koskita-data
+      mountPath: /data        # database (kos.db) dan foto (uploads) disimpan di sini
+      sizeGB: 1
